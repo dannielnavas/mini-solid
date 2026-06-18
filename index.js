@@ -1,8 +1,8 @@
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createMemo, createSignal } from "solid-js";
 
 const [count, setCount] = createSignal(0);
 const dobleCount = () => count() * 2;
-const isDivisibleBy3 = () => count() % 3 === 0;
+const isDivisibleBy3 = createMemo(() => count() % 3 === 0);
 
 createEffect(() => {
   // document.querySelector("#count").textContent = count();
