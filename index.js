@@ -1,3 +1,20 @@
-import { solid } from "solid-js";
+import { createEffect, createSignal } from "solid-js";
 
-solid();
+const [count, setCount] = createSignal(0);
+
+createEffect(() => {
+  // document.querySelector("#count").textContent = count();
+  document.querySelector("#is-divisible").textContent =
+    count() % 3 === 0 ? "Yes" : "No";
+});
+
+createEffect(() => {
+  console.log("Count changed", count());
+});
+
+document.querySelector("#increment").addEventListener("click", () => {
+  setCount(count() + 1);
+  document.querySelector("#count").textContent = count();
+  // document.querySelector("#is-divisible").textContent =
+  //   count() % 3 === 0 ? "Yes" : "No";
+});
