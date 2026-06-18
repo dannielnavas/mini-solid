@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Solid</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Hello World!</h1>
+      <p>Count: <span id="count"></span></p>
+      <p>Double Count: <span id="double-count"></span></p>
+      <h2>Is divisible by 3: <span id="is-divisible"></span></h2>
+      <button id="increment">Increment</button>
+    </div>
+    <script type="importmap">
+      {
+        "imports": {
+          "solid-js": "./solid.js"
+        }
+      }
+    </script>
+    <script src="./index.js" type="module"></script>
+  </body>
+</html>
