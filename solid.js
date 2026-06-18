@@ -29,3 +29,14 @@ export function createEffect(effect) {
   effect();
   context.pop();
 }
+
+export function createMemo(memo) {
+  const [signal, setSignal] = createSignal();
+  createEffect(() => {
+    const value = memo();
+    if (value !== signal()) {
+      setSignal(value);
+    }
+  });
+  return signal;
+}
